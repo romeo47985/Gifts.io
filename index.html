@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Year Gift Boxes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff7ef;--fg:#2b1b2e;--mut:#7a6a7d;--card:#ffffff;--line:#ecd9c9;--acc:#d6336c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1424;--fg:#f6ecf7;--mut:#b7a4bb;--card:#2a1d33;--line:#47325a;--acc:#ff6fa3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1424;--fg:#f6ecf7;--mut:#b7a4bb;--card:#2a1d33;--line:#47325a;--acc:#ff6fa3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:8px 0 2px;text-align:center}
+.sub{color:var(--mut);text-align:center;margin:0 0 18px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:600;padding:10px 4px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#fff}
+.panel{display:none}.panel.on{display:block}
+label{display:block;font-weight:600;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;align-items:center;gap:8px;margin-top:12px}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.cols{display:flex;gap:10px;margin-top:6px}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--fg)}
+.btn{display:inline-block;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:700;padding:13px 20px;border-radius:12px;cursor:pointer;margin-top:16px}
+.btn.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.note{color:var(--mut);font-size:14px}
+.err{color:#d6336c;font-size:14px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.code{font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;user-select:all}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 8px 12px;text-align:center;cursor:pointer}
+.gift .who{font-size:13px;color:var(--mut);min-height:20px}
+.gift .when{font-size:13px;font-weight:600;margin-top:4px}
+.box{--c:#d6336c;position:relative;width:96px;height:96px;margin:6px auto 6px}
+.base,.lid{position:absolute;left:0;right:0;background:var(--c);border-radius:6px}
+.base{bottom:0;height:62px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.14)}
+.lid{top:10px;height:28px;left:-5px;right:-5px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.14);transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .7s;z-index:2}
+.rib{position:absolute;left:50%;width:18px;margin-left:-9px;background:rgba(255,255,255,.75);z-index:3}
+.rib.a{top:10px;height:28px}.rib.b{top:38px;height:58px;z-index:1}
+.bow{position:absolute;top:-8px;left:50%;width:34px;height:20px;margin-left:-17px;z-index:4;transition:transform .7s,opacity .7s}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:17px;height:17px;border:5px solid rgba(255,255,255,.85);border-radius:50% 50% 0 50%}
+.bow:before{left:0;transform:rotate(-20deg)}.bow:after{right:0;transform:scaleX(-1) rotate(-20deg)}
+.box.open .lid{transform:translate(-20px,-60px) rotate(-24deg);opacity:0}
+.box.open .bow{transform:translate(18px,-64px) rotate(20deg);opacity:0}
+.box.open .rib.a{opacity:0}
+.shake{animation:sh .5s}
+@keyframes sh{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.big .box{transform:scale(1.5);margin:28px auto 36px}
+.msg{white-space:pre-wrap;word-wrap:break-word;font-size:18px;margin:0 0 12px}
+.from{color:var(--mut);font-style:italic}
+.ov{position:fixed;inset:0;background:rgba(20,10,25,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:22px;max-width:420px;width:100%;padding:22px;max-height:88vh;overflow:auto;text-align:center}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>🎁 New Year Gift Boxes</h1>
+<p class="sub">Wrap a message in a gift box. It stays shut until 1 January.</p>
+<div class="tabs">
+<button id="t1" class="on">Send a gift</button><button id="t2">Add a gift</button><button id="t3">My gifts</button>
+</div>
+
+<section id="p1" class="panel on">
+<div id="makeForm">
+<label for="msg">Your message</label>
+<textarea id="msg" maxlength="500" placeholder="Write something kind, funny or brave…"></textarea>
+<label for="to">Who is it for? (optional, shown on the gift tag)</label>
+<input type="text" id="to" maxlength="30" placeholder="e.g. Thando">
+<div class="row"><input type="checkbox" id="sign"><label for="sign" style="margin:0;font-weight:500">Let them see my name on 1 January</label></div>
+<input type="text" id="from" maxlength="30" placeholder="Your name" style="display:none;margin-top:10px">
+<label>Box colour</label>
+<div class="cols" id="cols"></div>
+<div class="err" id="err1"></div>
+<button class="btn" id="wrap">Wrap my gift 🎀</button>
+<p class="note">If you don’t add your name, they will only see that the gift is anonymous.</p>
+</div>
+<div id="made" style="display:none">
+<div class="card big"><div id="madeBox"></div><p class="note" style="text-align:center">Locked until 1 January <span id="madeYear"></span>.</p></div>
+<div class="card">
+<b>Send this gift code to your friend</b>
+<p class="note">Paste it into a WhatsApp, SMS or any message. They open this site, tap “Add a gift” and paste it.</p>
+<div class="code" id="codeOut"></div>
+<button class="btn" id="copy">Copy gift code</button>
+<button class="btn alt" id="share" style="display:none">Share…</button>
+<div class="note" id="copied"></div>
+</div>
+<button class="btn alt" id="another">Wrap another gift</button>
+</div>
+</section>
+
+<section id="p2" class="panel">
+<label for="codeIn">Paste a gift code you received</label>
+<textarea id="codeIn" placeholder="GIFT-…"></textarea>
+<div class="err" id="err2"></div>
+<button class="btn" id="add">Put it on my shelf</button>
+</section>
+
+<section id="p3" class="panel">
+<div id="shelf"></div>
+</section>
+</main>
+
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script>
+const KEY=[71,105,102,116,50,48,50,55,33,78,121];
+const COLORS=["#d6336c","#2b8a3e","#1c7ed6","#f08c00","#7048e8"];
+let memGifts=[],color=0,lastCode="";
+function store(){try{return JSON.parse(localStorage.getItem("gifts")||"[]")}catch(e){return memGifts}}
+function save(a){memGifts=a;try{localStorage.setItem("gifts",JSON.stringify(a))}catch(e){}}
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o)).map((x,i)=>x^KEY[i%KEY.length]);
+ let s="";b.forEach(x=>s+=String.fromCharCode(x));return "GIFT-"+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(code){try{let t=code.trim().replace(/^GIFT-/,"").replace(/[^A-Za-z0-9_-]/g,"");
+ t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";
+ const s=atob(t),b=Uint8Array.from(s,(c,i)=>c.charCodeAt(0)^KEY[i%KEY.length]);
+ const o=JSON.parse(new TextDecoder().decode(b));
+ if(typeof o.m!=="string"||!o.y)return null;return o}catch(e){return null}}
+const unlockAt=g=>new Date(g.y,0,1).getTime();
+const isOpen=g=>Date.now()>=unlockAt(g);
+function left(g){let ms=unlockAt(g)-Date.now();if(ms<=0)return "Ready to open!";
+ const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+ return d>0?`Opens in ${d}d ${h}h`:`Opens in ${h}h ${m}m`}
+function boxHTML(c,open){return `<div class="box${open?" open":""}" style="--c:${COLORS[c]||COLORS[0]}"><div class="base"></div><div class="rib b"></div><div class="lid"></div><div class="rib a"></div><div class="bow"></div></div>`}
+function $(id){return document.getElementById(id)}
+function tab(n){["1","2","3"].forEach(i=>{$("p"+i).classList.toggle("on",i==n);$("t"+i).classList.toggle("on",i==n)});if(n==3)renderShelf()}
+["1","2","3"].forEach(i=>$("t"+i).onclick=()=>tab(i));
+
+$("cols").innerHTML=COLORS.map((c,i)=>`<div class="sw${i?"":" on"}" data-i="${i}" style="background:${c}"></div>`).join("");
+$("cols").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;color=+i;[...$("cols").children].forEach((s,j)=>s.classList.toggle("on",j==color))};
+$("sign").onchange=()=>{$("from").style.display=$("sign").checked?"block":"none"};
+
+$("wrap").onclick=()=>{
+ const m=$("msg").value.trim();$("err1").textContent="";
+ if(!m){$("err1").textContent="Write a message first.";return}
+ const sign=$("sign").checked,f=$("from").value.trim();
+ if(sign&&!f){$("err1").textContent="Type your name, or untick the box to stay anonymous.";return}
+ const now=new Date(),y=(now.getMonth()==0&&now.getDate()==1)?now.getFullYear():now.getFullYear()+1;
+ const g={m,y,c:color};if(sign)g.f=f;const to=$("to").value.trim();if(to)g.t=to;
+ lastCode=enc(g);
+ $("madeBox").innerHTML=boxHTML(color,false);$("madeYear").textContent=y;
+ $("codeOut").textContent=lastCode;$("copied").textContent="";
+ $("makeForm").style.display="none";$("made").style.display="block";
+ if(navigator.share)$("share").style.display="inline-block";
+};
+$("copy").onclick=async()=>{
+ const txt="🎁 I sent you a New Year gift! Open it on 1 January. Add this code on the gift site:\n"+lastCode;
+ try{await navigator.clipboard.writeText(txt);$("copied").textContent="Copied! Now paste it into a chat."}
+ catch(e){const r=document.createRange();r.selectNodeContents($("codeOut"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("copied").textContent="Code selected. Press and hold, then tap Copy."}
+};
+$("share").onclick=()=>{try{navigator.share({text:"🎁 I sent you a New Year gift! Open it on 1 January. Add this code on the gift site:\n"+lastCode}).catch(()=>{})}catch(e){}};
+$("another").onclick=()=>{$("msg").value="";$("to").value="";$("made").style.display="none";$("makeForm").style.display="block"};
+
+$("add").onclick=()=>{
+ const raw=$("codeIn").value,mt=raw.match(/GIFT-[A-Za-z0-9_-]+/),code=mt?mt[0]:raw;
+ const g=dec(code);$("err2").textContent="";
+ if(!g){$("err2").textContent="That code doesn’t look right. Copy the whole thing, starting with GIFT-.";return}
+ const a=store();if(!a.includes(code))a.push(code);save(a);$("codeIn").value="";tab(3);
+};
+
+function renderShelf(){
+ const a=store(),el=$("shelf");
+ if(!a.length){el.innerHTML='<div class="empty">Your shelf is empty.<br>Gifts you add will appear here.</div>';return}
+ el.innerHTML='<div class="shelf"></div>';const sh=el.firstChild;
+ a.forEach((code,i)=>{const g=dec(code);if(!g)return;
+  const d=document.createElement("div");d.className="gift";
+  d.innerHTML=boxHTML(g.c,false)+'<div class="who"></div><div class="when"></div>';
+  d.querySelector(".who").textContent=g.t?("For "+g.t):"A gift for you";
+  d.querySelector(".when").textContent=left(g);
+  d.onclick=()=>{if(!isOpen(g)){d.classList.remove("shake");void d.offsetWidth;d.classList.add("shake");d.querySelector(".when").textContent="Not yet! "+left(g);return}openGift(g)};
+  sh.appendChild(d)});
+}
+function openGift(g){
+ const m=$("modal");m.innerHTML='<div class="big">'+boxHTML(g.c,false)+'</div><p class="note">Tap the box…</p>';
+ $("ov").classList.add("on");
+ const box=m.querySelector(".box");
+ box.onclick=()=>{box.classList.add("open");setTimeout(()=>{
+  m.innerHTML="";const p=document.createElement("p");p.className="msg";p.textContent=g.m;
+  const f=document.createElement("p");f.className="from";f.textContent=g.f?("From "+g.f):"From someone who prefers to stay anonymous";
+  const b=document.createElement("button");b.className="btn";b.textContent="Close";b.onclick=()=>$("ov").classList.remove("on");
+  m.append(Object.assign(document.createElement("div"),{textContent:"🎉",style:"font-size:40px"}),p,f,b)},900)};
+}
+$("ov").onclick=e=>{if(e.target.id==="ov")$("ov").classList.remove("on")};
+setInterval(()=>{if($("p3").classList.contains("on")&&!$("ov").classList.contains("on"))renderShelf()},60000);
+</script>
+</body>
+</html>
